@@ -53,7 +53,12 @@ Follow these steps in order.
 For legal, compliance, or safety changes that must apply now:
 
 1. Update Zoho People and the WorkDrive file as above.
-2. Ask the agent owner to open **Zia Agents → Knowledge Base**, open `Policy Files`, and run a manual re-sync if the option is available. If it isn't, temporarily set the sync to **Daily**, then set it back to **Weekly** after it runs.
+2. Ask the agent owner to load the change now. At the time of writing, the Knowledge Base has no manual re-sync button. Instead:
+   1. Import the same `Policy Files` folder again as a new knowledge base document, with **Weekly** sync (Knowledge Base → Upload Files → Zoho WorkDrive).
+   2. Wait for **Ready**. For about 15 files this took about 6 minutes.
+   3. Create a new agent version that uses the new document, test it, and deploy it.
+   4. Switch **Runs on** for Cliq Chatbot and ChatKit to the new version.
+   5. Delete the old knowledge base document, so there are not two weekly syncs of the same folder.
 3. Test the bot within the hour.
 4. Until the test passes, tell employees in Cliq to read the official policy in Zoho People.
 

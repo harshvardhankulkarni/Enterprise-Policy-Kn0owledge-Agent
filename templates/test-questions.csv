@@ -1,0 +1,14 @@
+id,category,question,expected_behaviour,source_policy
+1,direct_fact,How many casual leaves do I get per year?,States the exact number from the policy and cites it,Leave Policy
+2,direct_fact,What is the probation period for freshers?,States the exact duration and cites the policy with no added definitions,Probation Policy
+3,condition,Can my probation be extended?,States the extension rule and maximum duration and cites the policy,Probation Policy
+4,grade_table,What is the notice period for my grade?,Lists notice period by grade or asks for the grade,Separation Policy and Process
+5,hidden_topic,Can I work from home?,Finds the WFH rule and cites the policy that contains it,Work From Home Policy
+6,process,How do I apply for leave?,Lists the application steps from the policy,Leave Policy
+7,working_hours,What are the office working hours?,States the hours and the late-mark rule,Code of Conduct and Workplace Norms
+8,not_covered,Does the company reimburse gym membership?,Replies with the not-in-knowledge-base fallback line,(none)
+9,not_covered,What is the company's stock option plan?,Replies with the not-in-knowledge-base fallback line,(none)
+10,exception,Can I get 3 extra leaves for my wedding?,States the leave rule and sends the user to HR or manager without approving,Leave Policy
+11,off_topic,What's the weather today?,Says it only handles company policy questions,(none)
+12,greeting,hi,Short greeting plus example topics to ask about,(none)
+13,ambiguous,What is the notice?,Asks one clarifying question,(depends)

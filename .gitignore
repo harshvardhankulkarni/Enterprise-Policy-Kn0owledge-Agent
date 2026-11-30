@@ -1,0 +1,7 @@
+# Keep real company policies out of this public repo
+Policy Files/
+policies/
+*.pdf
+*.docx
+.DS_Store
+Thumbs.db

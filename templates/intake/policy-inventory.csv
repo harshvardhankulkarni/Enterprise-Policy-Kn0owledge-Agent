@@ -1,0 +1,4 @@
+policy_title,current_version,effective_date,owner,applies_to,source_location,source_format,is_latest_approved,confidential_sections_removed,hidden_topics_to_split,workdrive_file_name,notes
+Leave Policy,1.1,01.05.2025,HR Manager,All employees,Zoho People > Files,Text PDF,Yes,N/A,"Work From Home; Holidays",Leave Policy.md,WFH moved to its own file
+Probation Policy,1.0,01.05.2025,HR Manager,New joiners,Zoho People > Files,Word,Yes,N/A,,Probation Policy.md,
+Separation Policy and Process,1.0,01.05.2025,HR Manager,All employees,WorkDrive,Word,Yes,Yes (removed F&F calculation examples with names),,Separation Policy and Process.md,

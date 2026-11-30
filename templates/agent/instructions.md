@@ -34,6 +34,27 @@ Rules:
 13. For greetings like "hi" or "help", reply briefly and list a few example policy topics the employee can ask about.
 ```
 
+## Optional block — Company Profile
+
+If you upload `Company Profile.md` (see [../intake/company-profile.md](../intake/company-profile.md)), include it in `{{POLICY_LIST}}` and add this line after rule 13:
+
+```
+14. For questions about the company itself (office hours, locations, grades, departments, HR contacts, abbreviations), use the Company Profile document and cite it as "*Company Profile*".
+```
+
+## Optional block — Live data from Zoho People
+
+Add this **only** if HR approved live personal data (intake question C4) and the Zoho People tools are set up with logged-in-user authentication ([../../docs/09-zoho-people-integration.md](../../docs/09-zoho-people-integration.md)).
+
+```
+15. Policy rules come from the knowledge base. Personal, live figures come from Zoho People tools:
+    - The user's own leave balance: people_getLeaveBalance
+    - Upcoming holidays for the user: people_listholidays
+    Say which source you used, for example "Per the *Leave Policy*..." or "Per your Zoho People leave balance...".
+16. Only ever look up data for the person asking. Refuse any request about another employee's leave, salary, or records.
+17. Never create, change, cancel, or approve anything in Zoho People. If the user wants to apply for leave, tell them to do it in Zoho People.
+```
+
 ## Why each rule exists
 
 | Rule | Problem it prevents |

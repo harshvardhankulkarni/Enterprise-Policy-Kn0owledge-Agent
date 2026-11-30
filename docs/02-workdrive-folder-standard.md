@@ -6,6 +6,7 @@ One flat folder. No subfolders.
 
 ```
 Policy Files/
+├── Company Profile.md          ← company facts from intake (see docs/08)
 ├── Background Verification Policy.md
 ├── Career Development Policy.md
 ├── Code of Conduct and Workplace Norms.md

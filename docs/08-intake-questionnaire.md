@@ -1,0 +1,77 @@
+# 08 — Intake Questionnaire
+
+**Collect this before you build.** Most wrong answers trace back to missing company context, not to the model.
+
+An AI agent building the Policy Agent must ask these questions first (see [../templates/automation/agent-runbook-prompt.md](../templates/automation/agent-runbook-prompt.md)). A human builder should fill them in too.
+
+The answers go into two places:
+
+1. [../templates/intake/company-profile.md](../templates/intake/company-profile.md), which is uploaded to the `Policy Files` folder as `Company Profile.md`. The Policy Agent can then answer basics such as office hours, HR contacts, and grade names.
+2. [../templates/intake/policy-inventory.csv](../templates/intake/policy-inventory.csv): one row per policy document.
+
+If Zoho People is connected, pre-fill what you can from it, then ask the human to confirm. See [09-zoho-people-integration.md](09-zoho-people-integration.md).
+
+## Section A — Company profile
+
+| # | Question | Why it matters | Can Zoho People pre-fill it? |
+|---|---|---|---|
+| A1 | Legal company name and the short name employees use | Answers and citations use the right name | Partly (entity) |
+| A2 | Zoho data center (`.com`, `.in`, `.eu`, ...) | All URLs and MCP endpoints | No |
+| A3 | Office locations, with city and country | Holidays and some rules differ by location | Yes: `people_getLocationDetails` |
+| A4 | Departments | "Who is my HR partner?" type questions | Yes: `people_getDepartmentDetails` |
+| A5 | Grade or level structure, such as M1–M5, and what each grade means | Notice period and entitlements often depend on grade | Partly |
+| A6 | Employment types: permanent, probation, contract, intern | Many rules differ by type | Partly |
+| A7 | Working days, working hours, time zone | Common new-joiner questions | Partly (shifts) |
+| A8 | Holiday list per location for this year | "Is X a holiday?" | Yes: `people_listholidays` |
+| A9 | Leave types configured: names, codes (CL, EL, SL, LWP), paid or unpaid | Must match the Leave Policy text | Yes: `people_fetchLeaveTypes`, `people_fetchLeaveTypeDetails` |
+| A10 | HR contacts: name or role, Cliq channel, email | The fallback answer must point somewhere real | No |
+| A11 | Escalation path for grievances or POSH | Sensitive questions need the right contact | No |
+| A12 | Internal glossary: abbreviations employees use | Retrieval matches employee wording | No |
+| A13 | Approximate headcount and expected bot users | Rollout and Cliq access level | Partly |
+
+## Section B — Policy documents
+
+Ask for each policy, and record it in the inventory CSV:
+
+| # | Question |
+|---|---|
+| B1 | Where do the policies live today? Zoho People → Files, WorkDrive, local Word or PDF, intranet, email attachments? |
+| B2 | List every policy: official title, current version, effective date, owner |
+| B3 | Is this the latest **approved** version? Are any drafts mixed in? |
+| B4 | Who does each policy apply to: all, specific locations, grades, or employment types? |
+| B5 | File format of each: text PDF, scanned PDF, Word, other? (Scanned PDFs must be retyped.) |
+| B6 | Does any policy contain confidential sections that employees must not see, such as salary bands or investigation details? These must be removed from the agent's copy. |
+| B7 | Are any changes approved but not yet effective? Note the date, and don't upload them early. |
+| B8 | Which topics live inside a bigger policy but get asked about on their own, such as WFH inside Leave or holidays inside Leave? Plan to split these out or give them clear headings. |
+| B9 | Are there policies in other languages? Is the bot expected to answer in those languages? |
+
+## Section C — Scope and behaviour
+
+| # | Question | Default if unanswered |
+|---|---|---|
+| C1 | Who is the bot for: new joiners only, or all employees? | All employees |
+| C2 | Cliq access level for rollout: Personal pilot, Organization, or Team? | Personal pilot first |
+| C3 | Topics the bot must **never** answer, such as salary figures, individual disciplinary cases, or legal advice | Salary and individual cases |
+| C4 | Should the bot show **live personal data** from Zoho People, such as the user's own leave balance or upcoming holidays? | No; policy text only |
+| C5 | Answer language(s) | English |
+| C6 | What should the "not in knowledge base" reply say, and which contact should it give? | "Please check with HR" |
+| C7 | Who owns the agent technically, and who owns the content (HR)? | Must be named |
+| C8 | Which shared account owns the WorkDrive folder and the knowledge base import? | Must be a shared HR or service account, not a person |
+
+## Section D — Cross-checks before build
+
+Do these after collecting A–C:
+
+- [ ] Every leave type in Zoho People (A9) appears in the Leave Policy with the same name and count. List any mismatch for HR to resolve. **Do not choose a value yourself.**
+- [ ] The holiday list (A8) matches any holiday section in the policies.
+- [ ] Grade names used in policies (A5) match the grade names in Zoho People.
+- [ ] Every policy in the inventory has an owner and an effective date.
+- [ ] Confidential sections (B6) are removed from the agent's copies.
+- [ ] HR has signed off the inventory.
+
+## How the AI agent should ask
+
+- Ask in the order A, B, C. Ask one section at a time, not all 30 questions at once.
+- Pre-fill from Zoho People where you can, and show the values for confirmation. Never assume they are current.
+- If an answer is unknown, write `UNKNOWN — ask <owner>` in the profile. Don't guess.
+- Don't build the agent until A1, A2, A10, B1, B2, C1, C3, C4, and C8 are answered.

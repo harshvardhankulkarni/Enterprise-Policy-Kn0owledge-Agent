@@ -26,6 +26,16 @@ Tool names below are from the **Zia Agents** toolset in Zoho MCP at the time of 
 | Check which version each integration (API, Cliq, ChatKit) runs | `ZiaAgents_getAgentIntegrations` |
 | Read conversations and usage | `ZiaAgents_listAgentSessions`, `ZiaAgents_getSessionMessages`, `ZiaAgents_getAgentStats` |
 
+### With Zoho People tools added (read-only)
+
+| Task | MCP tool(s) |
+|---|---|
+| List policy files stored in Zoho People | `people_getAllFiles` |
+| Pre-fill locations, departments, holidays | `people_getLocationDetails`, `people_getDepartmentDetails`, `people_listholidays` |
+| Cross-check leave types and quotas against the Leave Policy | `people_fetchLeaveTypes`, `people_fetchLeaveTypeDetails` |
+
+See [09-zoho-people-integration.md](09-zoho-people-integration.md), including the list of tools you must **never** add.
+
 ### Cannot do (needs the browser or a human)
 
 | Task | Why | Where |
@@ -48,8 +58,9 @@ See [07-browser-access-for-agents.md](07-browser-access-for-agents.md) for autom
 2. Create a new MCP server, for example `policy-agent-builder`.
 3. Add tools from **Zia Agents**. Add all the tools listed in the "Can do" table above.
 4. Optional: add **Zoho WorkDrive** tools so the agent can list folder contents and file IDs.
-5. Authorize the connection with the Zoho account that owns the agent.
-6. Copy the server URL. It looks like:
+5. Optional but recommended if you use Zoho People: add the **read-only** Zoho People tools listed in [09-zoho-people-integration.md](09-zoho-people-integration.md).
+6. Authorize the connection with the Zoho account that owns the agent.
+7. Copy the server URL. It looks like:
 
 ```
 https://<server-name>-<id>.zohomcp.<dc>/mcp/<secret-key>/message

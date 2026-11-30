@@ -41,7 +41,10 @@ The agent answers **only** from your official policy documents and names the pol
 | [docs/05-troubleshooting.md](docs/05-troubleshooting.md) | Known issues and fixes found in a real rollout |
 | [docs/06-automating-with-mcp.md](docs/06-automating-with-mcp.md) | What Zoho MCP can and can't do, and how to connect it to any AI agent |
 | [docs/07-browser-access-for-agents.md](docs/07-browser-access-for-agents.md) | Browser steps for AI agents where no API exists, with safety rules |
-| [templates/automation/](templates/automation/) | MCP client config example and a ready-to-paste agent runbook prompt |
+| [docs/08-intake-questionnaire.md](docs/08-intake-questionnaire.md) | Company and policy details to collect **before** building, so answers are accurate |
+| [docs/09-zoho-people-integration.md](docs/09-zoho-people-integration.md) | Using Zoho People to collect policies, cross-check leave settings, and (optionally) give live answers |
+| [templates/intake/](templates/intake/) | Company profile and policy inventory templates |
+| [templates/automation/](templates/automation/) | MCP client config example and a ready-to-paste agent runbook prompt with an intake interview |
 | [templates/agent/](templates/agent/) | Copy-paste agent role, instructions, and rules |
 | [templates/policy-document-template.md](templates/policy-document-template.md) | Standard structure for every policy file |
 | [templates/sample-policy/](templates/sample-policy/) | A fictional example policy written to the standard |
@@ -51,17 +54,19 @@ The agent answers **only** from your official policy documents and names the pol
 
 ## Quick start
 
-1. Read [docs/02-workdrive-folder-standard.md](docs/02-workdrive-folder-standard.md). Convert your policies to the standard in [templates/policy-document-template.md](templates/policy-document-template.md).
-2. Upload them to one WorkDrive folder named `Policy Files`.
-3. Follow [docs/01-setup-guide.md](docs/01-setup-guide.md) to create the knowledge base, the agent, and the Cliq bot.
-4. Run [docs/04-testing-checklist.md](docs/04-testing-checklist.md).
-5. Hand [docs/03-hr-maintenance-guide.md](docs/03-hr-maintenance-guide.md) to your HR team.
+1. Collect company and policy details with [docs/08-intake-questionnaire.md](docs/08-intake-questionnaire.md). If you use Zoho People, see [docs/09-zoho-people-integration.md](docs/09-zoho-people-integration.md).
+2. Read [docs/02-workdrive-folder-standard.md](docs/02-workdrive-folder-standard.md). Convert your policies to the standard in [templates/policy-document-template.md](templates/policy-document-template.md).
+3. Upload them, plus your filled `Company Profile.md`, to one WorkDrive folder named `Policy Files`.
+4. Follow [docs/01-setup-guide.md](docs/01-setup-guide.md) to create the knowledge base, the agent, and the Cliq bot.
+5. Run [docs/04-testing-checklist.md](docs/04-testing-checklist.md).
+6. Hand [docs/03-hr-maintenance-guide.md](docs/03-hr-maintenance-guide.md) to your HR team.
 
 ### Faster: let an AI agent do it
 
 1. Connect Zoho MCP (Zia Agents tools) to your AI agent: [docs/06-automating-with-mcp.md](docs/06-automating-with-mcp.md).
 2. Optional: give the agent browser access for the few UI-only steps: [docs/07-browser-access-for-agents.md](docs/07-browser-access-for-agents.md).
-3. Paste [templates/automation/agent-runbook-prompt.md](templates/automation/agent-runbook-prompt.md) into the agent. It builds, tests, and deploys, and asks you before anything risky.
+3. Optional: add read-only Zoho People tools so the agent can pre-fill company facts and find policy files: [docs/09-zoho-people-integration.md](docs/09-zoho-people-integration.md).
+4. Paste [templates/automation/agent-runbook-prompt.md](templates/automation/agent-runbook-prompt.md) into the agent. It interviews you for company and policy details, prepares the documents, then builds, tests, and deploys. It asks you before anything risky.
 
 You still need to prepare the policy files and, for company-wide rollout, get a Cliq admin to approve the bot.
 

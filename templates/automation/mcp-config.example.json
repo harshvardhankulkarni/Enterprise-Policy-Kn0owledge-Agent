@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "zia-agents": {
+      "type": "http",
+      "url": "${ZOHO_MCP_URL}"
+    },
+    "browser": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--user-data-dir", "${ZOHO_BROWSER_PROFILE_DIR}"]
+    }
+  }
+}

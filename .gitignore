@@ -3,5 +3,12 @@ Policy Files/
 policies/
 *.pdf
 *.docx
+
+# MCP configs contain secret server URLs
+.mcp.json
+mcp.json
+.cursor/
+.vscode/mcp.json
+.env
 .DS_Store
 Thumbs.db

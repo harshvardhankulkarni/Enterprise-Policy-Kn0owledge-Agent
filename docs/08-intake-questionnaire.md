@@ -69,6 +69,16 @@ Do these after collecting A–C:
 - [ ] Confidential sections (B6) are removed from the agent's copies.
 - [ ] HR has signed off the inventory.
 
+## Common catches
+
+Found when the runbook was run against a real 13-policy set:
+
+- **Placeholder version rows.** Every policy had a "1.1 First Modification" row with no date or approver. Ask which version is current.
+- **Undefined codes.** A grade table used codes (for example S1, S2) defined nowhere else. Ask what they mean.
+- **No real HR contact.** The policies said only "contact HR", with no channel or email. The fallback reply needs a real destination.
+- **Data lives somewhere unexpected.** The Leave Policy said the leave balance shows in Zoho Payroll, not Zoho People. Check before planning live data.
+- **Builder inventions.** Even the builder can "helpfully" expand abbreviations from general knowledge. Every glossary line must come from a document or HR.
+
 ## How the AI agent should ask
 
 - Ask in the order A, B, C. Ask one section at a time, not all 30 questions at once.

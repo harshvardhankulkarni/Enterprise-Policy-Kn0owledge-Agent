@@ -31,7 +31,10 @@ Keep instructions 7 and 8 from [../templates/agent/instructions.md](../templates
 At the time of writing, neither the Agent Studio UI nor the version API exposes temperature. Control behaviour through the instructions and rules instead.
 
 **The agent says "not in knowledge base" without searching.**
-Keep instruction 1: search first, and never say "not available" before searching.
+In validation, the agent skipped the search on about half of the questions until the instructions opened with a MANDATORY FIRST STEP block ("call the knowledge base search tool before you write any reply"). Keep that block word for word, and keep rule 4 (clarify only after searching). Check for a "RAG Tool" step in each test response.
+
+**A buried topic is still missed after you fix the instructions.**
+Splitting it into its own file works. In validation, "work from home" was never retrieved while it was a short section inside the Leave Policy. As its own file, it became the second-ranked result and the agent answered correctly.
 
 **The agent stopped citing the policy name.**
 Put the citation rule in **both** the instructions and the Do rules.
@@ -39,7 +42,7 @@ Put the citation rule in **both** the instructions and the Do rules.
 ## Cliq
 
 **`**bold**` shows with asterisks in Cliq.**
-Cliq bold uses single asterisks. Keep the formatting instruction: "wrap bold text in ONE asterisk on each side".
+Cliq bold uses single asterisks. Keep the formatting instruction: "wrap bold text in ONE asterisk on each side". The model still slips occasionally inside bullet lists (about 1 in 13 answers in validation). This is cosmetic.
 
 **The bot is stuck in "Bots sent for approval".**
 Organization-level bots need a Cliq org admin to approve them in the Cliq Admin Panel. If you are not an admin, either ask one, or use **Personal** access for a pilot.

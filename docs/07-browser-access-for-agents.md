@@ -107,3 +107,6 @@ Do this after every `ZiaAgents_deployAgent`.
 | Cliq bot access level can't be changed after creation | Get the choice right first. Otherwise delete and recreate |
 | Zia Agents has no temperature control in the UI | Don't search for it; use instructions instead |
 | Zoho Cliq search overlays show private messages | Close search overlays quickly, and never copy their content into logs |
+| WorkDrive's internal web API accepts reads (GET) from the page session but rejects writes (POST returns `INVALID_TICKET`) | Create folders with **New → Folder** and upload with the hidden "Upload files" file input, through the UI |
+| In the WorkDrive picker, the "Selected Files" chip truncates long names ("Policy Fil…") | Confirm the full folder name on the next screen before saving |
+| Browser file-upload tools often only accept files from folders the agent host has been granted | Save files to upload inside your project folder, not a temp folder |

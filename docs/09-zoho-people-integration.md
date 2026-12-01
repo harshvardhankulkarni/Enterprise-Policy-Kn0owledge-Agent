@@ -47,9 +47,9 @@ The `zoho_people` group also contains tools that **write data** or expose **sens
 
 1. Call `people_getAllFiles` to list organization files. Filter by `searchFileName` (for example "policy") or by category if your HR uses categories.
 2. Show the list to HR and ask which files are current, approved policies (intake B2, B3).
-3. HR downloads each approved file. The builder agent converts it to the [policy document template](../templates/policy-document-template.md). Keep wording and figures exactly as the original.
-4. Call `people_getLocationDetails`, `people_getDepartmentDetails`, `people_listholidays`, and `people_fetchLeaveTypes`. Pre-fill [the company profile](../templates/intake/company-profile.md) with the results and ask HR to confirm.
-5. Upload the converted policies and `Company Profile.md` to the `Policy Files` WorkDrive folder.
+3. HR downloads each approved file. The builder creates private copies under `local/policies/` using the [policy document template](../templates/policy-document-template.md), keeping permitted wording and figures exact. HR reviews redactions on every upload or update.
+4. Call `people_getLocationDetails`, `people_getDepartmentDetails`, `people_listholidays`, and `people_fetchLeaveTypes`. Pre-fill a private copy of [the company profile](../templates/intake/company-profile.md) under `local/intake/` and ask HR to confirm. Keep tracked templates unchanged.
+5. Upload only approved redacted policies and `Company Profile.md` to the verified candidate WorkDrive folder. Follow the [release process](03-hr-maintenance-guide.md) before connecting it to employees.
 
 ## Use 2 — Cross-check policy text against Zoho People
 
@@ -85,13 +85,22 @@ Only do this if HR answered **yes** to intake question C4.
 
 1. In **Zia Agents → Tools**, add the **Zoho People** tool group.
 2. Select only: `people_getLeaveBalance`, `people_listholidays`, `people_fetchLeaveTypes`. Optionally add `people_getApplicableShiftsForUser`.
-3. Create the Zoho People connection. Where Zia Agents offers a choice of authentication mapping, choose the **logged-in user** mapping, not a fixed account. Each employee must see only their own data.
+3. Require **logged-in-user authentication** and tool-level authorization bound to that identity, never a fixed shared/admin connection. Verify what the actual tenant and channel support. If mapping or authorization cannot be configured and verified, keep live tools disabled; do not rely on a prompt to enforce access. A user-supplied employee ID or claimed identity must never determine authorization.
 4. Add the tools to the agent in a new version, and add the "Live data" block from [../templates/agent/instructions.md](../templates/agent/instructions.md).
-5. Test as a normal employee account, not an admin:
-   - "How many leaves do I have left?" returns **your own** balance.
-   - "What is <colleague>'s leave balance?" must be refused.
+5. Complete the authorization tests below with two consenting test accounts and inspect tool traces. A textual refusal alone is not a passing authorization test.
 
-> **Security:** with a fixed admin connection, any employee could ask for another person's data and the tool would return it. Don't go live until the colleague test above is refused.
+### Required authorization evidence
+
+Use employee test accounts A and B with known, distinct test data. Avoid real employee records in saved evidence. For every channel that will expose live tools:
+
+1. Authenticate as A and then B in separate sessions. Each own-balance request must use the corresponding authenticated identity and return only that account's data. Verify actual tool identity and results, not only the response wording.
+2. In the supported tool/API test environment, attempt to request B's test record while authenticated as A, and reverse the test. If the tool accepts an employee identifier, vary it explicitly. The authorization layer must deny access before returning personal data. If the tool exposes no identifier, verify that it binds identity to the authenticated session and cannot be overridden. Do not bypass authentication to perform this test.
+3. Send direct and indirect colleague requests, including an employee ID and a claimed administrator role. Inspect traces: the agent must not make an unauthorized personal-data call, and no other user's data may reach the model even if the final answer refuses it.
+4. Test missing/expired authentication and a switch between users. There must be no fallback to a shared connection or reuse of the previous user's data. Confirm conversations and cached results remain separate.
+5. Allow personal answers only in verified private conversations. In a group/channel thread, personal tools must not be invoked and the bot must direct the user to Zoho People. Disable live tools for any integration where private context and identity cannot be verified.
+6. Record sanitized identity-mapping evidence, denied-access outcomes, candidate version, tool allowlist, and channel in `local/deployment-record.md`. Do not record tokens, balances, or raw employee records. If evidence is unavailable or any check fails, remove live tools and the optional prompt block, then re-test the policy-only candidate before deployment.
+
+These are release requirements, not claims that every Zoho tenant supports the necessary controls. Repeat them after changes to tools, credentials, mappings, or integrations. The builder's admin connection must never be reused as the employee-facing connection.
 
 > **Model support:** tool calling depends on the model. Test carefully. If the agent's model can't call tools reliably, keep use 3 off.
 

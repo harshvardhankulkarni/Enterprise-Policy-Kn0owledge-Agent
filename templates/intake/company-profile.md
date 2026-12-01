@@ -1,11 +1,11 @@
 # Company Profile
 
 <!--
-Fill this in during intake (docs/08-intake-questionnaire.md).
+Copy to local/intake/company-profile.md before filling it in during intake (docs/08-intake-questionnaire.md). Keep this tracked template unchanged.
 Upload the finished file to the "Policy Files" WorkDrive folder as "Company Profile.md".
 The Policy Agent uses it to answer basic company questions.
 Write UNKNOWN for anything not confirmed. Never guess.
-Remove anything confidential before upload.
+Remove confidential content, UNKNOWN entries, unresolved placeholders, empty sections, and this comment block from the approved upload copy. Keep unresolved intake items in the private local record.
 -->
 
 **Company:** {{Legal company name}}
@@ -68,5 +68,5 @@ Holidays for {{location}} are listed in Zoho People → Leave → Holidays.
 
 ## Where to Find Official Documents
 
-- Official, signed-off policies: Zoho People → Files (Organization).
-- This bot answers from copies of those policies. If the two ever differ, the Zoho People version is official.
+- Official, signed-off policies: {{confirmed official source and location}}.
+- This bot answers from reviewed employee-facing copies. If they differ from the official source, contact {{approved HR contact}} to resolve the discrepancy.

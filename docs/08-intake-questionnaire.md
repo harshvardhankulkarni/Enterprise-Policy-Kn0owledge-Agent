@@ -2,12 +2,16 @@
 
 **Collect this before you build.** Most wrong answers trace back to missing company context, not to the model.
 
+Agents should first read [11-agent-start-here.md](11-agent-start-here.md). Its structured `local/setup.json` records setup settings and target IDs; this questionnaire supplies the policy/company details and provenance. Use `python scripts/setup.py init` for private scaffolding and `validate --stage intake` to list missing required inputs, or follow the manual equivalent. Local validation does not replace HR confirmation.
+
 An AI agent building the Policy Agent must ask these questions first (see [../templates/automation/agent-runbook-prompt.md](../templates/automation/agent-runbook-prompt.md)). A human builder should fill them in too.
 
-The answers go into two places:
+Copy the templates into the ignored `local/` directory before filling them. Keep tracked templates unchanged. Verify outputs are ignored and not tracked; `.gitignore` cannot protect files already tracked by Git. The answers go into two private files:
 
-1. [../templates/intake/company-profile.md](../templates/intake/company-profile.md), which is uploaded to the `Policy Files` folder as `Company Profile.md`. The Policy Agent can then answer basics such as office hours, HR contacts, and grade names.
-2. [../templates/intake/policy-inventory.csv](../templates/intake/policy-inventory.csv): one row per policy document.
+1. `local/intake/company-profile.md`, copied from [the profile template](../templates/intake/company-profile.md). Upload only its approved, redacted copy as `Company Profile.md`; remove UNKNOWN entries, unresolved placeholders, and comments from that upload copy.
+2. `local/intake/policy-inventory.csv`, copied from [the inventory template](../templates/intake/policy-inventory.csv): one row per policy document. Keep this inventory private; do not upload it to the knowledge base.
+
+Store converted policies under `local/policies/`, filled agent prompts under `local/agent/`, and the [deployment record](../templates/deployment-record.md) at `local/deployment-record.md`. Never put credentials in these records. Keep unresolved intake answers privately even when omitted from the upload copy.
 
 If Zoho People is connected, pre-fill what you can from it, then ask the human to confirm. See [09-zoho-people-integration.md](09-zoho-people-integration.md).
 
@@ -41,7 +45,7 @@ Ask for each policy, and record it in the inventory CSV:
 | B4 | Who does each policy apply to: all, specific locations, grades, or employment types? |
 | B5 | File format of each: text PDF, scanned PDF, Word, other? (Scanned PDFs must be retyped.) |
 | B6 | Does any policy contain confidential sections that employees must not see, such as salary bands or investigation details? These must be removed from the agent's copy. |
-| B7 | Are any changes approved but not yet effective? Note the date, and don't upload them early. |
+| B7 | Are any changes approved but not yet effective? Record the date. Test them only in an isolated candidate; never attach them to an employee-facing integration early. |
 | B8 | Which topics live inside a bigger policy but get asked about on their own, such as WFH inside Leave or holidays inside Leave? Plan to split these out or give them clear headings. |
 | B9 | Are there policies in other languages? Is the bot expected to answer in those languages? |
 
@@ -67,6 +71,8 @@ Do these after collecting A–C:
 - [ ] Grade names used in policies (A5) match the grade names in Zoho People.
 - [ ] Every policy in the inventory has an owner and an effective date.
 - [ ] Confidential sections (B6) are removed from the agent's copies.
+- [ ] The redacted copy of every file is approved for the entire bot audience. Record reviewer and date privately, and repeat this check on every update.
+- [ ] Target organization, agent, source folder, and knowledge base document IDs are verified and recorded before attaching documents; names alone are insufficient.
 - [ ] HR has signed off the inventory.
 
 ## Common catches

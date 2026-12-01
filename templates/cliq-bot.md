@@ -10,6 +10,8 @@ Create from: **Agent page → Integrate → Cliq Chatbot → Create a Cliq Bot**
 | How should the bot reply? | Reply in thread |
 | Access Level | Personal for the pilot, Organization for rollout (needs Cliq admin approval) |
 
+Channel participation is for policy text only. Enable live personal-data tools only when private conversation context and per-user authorization are verified as described in [the integration guide](../docs/09-zoho-people-integration.md). A thread in a shared channel is not private; keep live tools disabled there.
+
 Description (replace `{{COMPANY_NAME}}`):
 
 ```

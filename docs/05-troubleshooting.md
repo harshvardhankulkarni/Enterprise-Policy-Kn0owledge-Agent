@@ -5,7 +5,7 @@ Issues found during a real rollout, with fixes.
 ## Knowledge base
 
 **Files show `DOCUMENT_UPLOAD_ERROR` and the agent answers nothing.**
-A failed document is never attached to the agent. Check the agent's **Knowledge Base** card. If it is empty, the agent has no content. Delete the failed documents, re-import the folder, wait for **Ready**, then attach it.
+A failed document is never attached to the agent. Check the agent's **Knowledge Base** card. If it is empty, the agent has no content. Re-import the verified source folder as a candidate, wait for **Ready**, and verify source identity and indexed contents. Follow the [testing and release checks](04-testing-checklist.md) before deploying. Delete failed documents only after approval and a dependency check; a matching name or READY state alone is insufficient.
 
 **"Only documents in Ready state can be used."**
 The folder is still processing (Fetching → RAG processing). Wait 1–3 minutes and try again.
@@ -20,12 +20,12 @@ Retrieval returns only the top few matching chunks. A short section inside a lon
 3. Split long policies into smaller files.
 
 **The sync stopped.**
-The sync uses the WorkDrive access of the account that imported the folder. If that account lost access or left the company, re-import the folder from a shared HR or service account.
+The sync uses the WorkDrive access of the account that imported the folder. If that account lost access or left the company, re-import the verified folder from a shared HR or service account. Record the new importing identity and document ID, verify current content, and test before switching integrations. Restrict affected access if the live copy is no longer approved or current.
 
 ## Agent behaviour
 
 **The agent adds definitions or explanations that aren't in the policy.**
-Keep instructions 7 and 8 from [../templates/agent/instructions.md](../templates/agent/instructions.md): use exact wording, and remove any sentence not supported by the policy text.
+Keep instructions 7 and 8 from [../templates/agent/instructions.md](../templates/agent/instructions.md): use exact policy wording and remove unsupported factual claims. Greetings, clarifications, and prescribed refusals are allowed without fabricated citations.
 
 **There is no temperature setting.**
 At the time of writing, neither the Agent Studio UI nor the version API exposes temperature. Control behaviour through the instructions and rules instead.
@@ -37,7 +37,7 @@ In validation, the agent skipped the search on about half of the questions until
 Splitting it into its own file works. In validation, "work from home" was never retrieved while it was a short section inside the Leave Policy. As its own file, it became the second-ranked result and the agent answered correctly.
 
 **The agent stopped citing the policy name.**
-Put the citation rule in **both** the instructions and the Do rules.
+Put the factual-answer citation rule in **both** the instructions and the Do rules. Greetings, clarifying questions, and fixed refusals need no citation.
 
 ## Cliq
 

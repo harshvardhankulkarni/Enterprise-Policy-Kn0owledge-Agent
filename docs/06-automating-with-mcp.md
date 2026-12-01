@@ -4,6 +4,8 @@ You can connect an AI coding agent to Zoho through **MCP** (Model Context Protoc
 
 This works with any MCP-compatible client: desktop AI assistants, AI code editors, CLI agents, or your own agent framework.
 
+For capability discovery, required intake fields, private scaffolding, and a workflow without MCP, start with [11-agent-start-here.md](11-agent-start-here.md). Inspect the actual connected tool schemas before execution; names below are reference names and may be exposed differently by your client. Missing tools require a verified supported alternative or a human handoff, not a guessed API call.
+
 ## What MCP can and cannot do
 
 Tool names below are from the **Zia Agents** toolset in Zoho MCP at the time of writing.
@@ -94,18 +96,18 @@ You should see your org ID (`zsoId`) and your agents. Every other call needs tha
 
 ## Automated build flow
 
-Give your agent [../templates/automation/agent-runbook-prompt.md](../templates/automation/agent-runbook-prompt.md). It follows this flow and stops for a human only where MCP can't act.
+Give your agent [../templates/automation/agent-runbook-prompt.md](../templates/automation/agent-runbook-prompt.md). It verifies target IDs and content, requires passing release checks, and asks for the approvals specified in the runbook. Store filled templates and evidence under ignored `local/`, keeping repository templates unchanged.
 
 ```
- 1. listOrgs ............................... get org ID
- 2. listAgents ............................. reuse an existing policy agent if one exists
- 3. [browser] import WorkDrive folder ...... weekly sync          (manual or browser automation)
- 4. listDocuments / getDocument ............ poll until folder status = READY
+ 1. listOrgs ............................... verify intended organization ID
+ 2. listAgents ............................. verify approved agent ID and audience
+ 3. [browser] import candidate folder ...... verify immutable source ID and owner
+ 4. listDocuments / getDocument ............ READY plus source and indexed-content verification
  5. createAgent or createAgentVersion ...... role + instructions + rules + folder document ID
  6. testAgent × every row of test-questions.csv
  7. queryKnowledgeBase ..................... for each failed "hidden topic", see what retrieval returns
  8. fix instructions → createAgentVersion → repeat 6–7
- 9. deployAgent ............................ dreconnection
+ 9. deployAgent ............................ only approved passing version, unchanged source
 10. getAgentIntegrations ................... confirm which version API, Cliq, ChatKit run
 11. [browser] create Cliq bot / switch "Runs on" to the new version
 12. getAgentIntegrations ................... confirm all integrations show the new version
@@ -113,10 +115,11 @@ Give your agent [../templates/automation/agent-runbook-prompt.md](../templates/a
 
 ## Rules that save time
 
-- **Always read before you write.** Call `getAgentVersion` and copy every field into `createAgentVersion`. Change only what you mean to change. Missing fields are not inherited.
-- **Documents must be READY.** `createAgentVersion` rejects documents in any other state.
+- **Always read before you write.** Read the recorded approved baseline with `getAgentVersion`, then copy required fields into `createAgentVersion`. Review copied tools and authentication against the allowlist; do not inherit an unreviewed latest draft. Missing fields are not inherited.
+- **Documents must be READY and verified.** Check source folder identity, owner, organization, audience, inventory, and retrieved versions; READY alone does not establish freshness. Re-import the verified folder if identity or freshness cannot be established.
 - **Pass the folder's document ID**, not the individual file IDs, so new files are included after each sync.
 - **Test before deploy.** `testAgent` takes `X-ZIAAGENTS-AGENT-VERSION-ID`, so you can test a version that isn't live.
+- **Fail closed on release checks.** FAIL or NOT RUN blocks deployment. Follow [04-testing-checklist.md](04-testing-checklist.md) and record evidence in a private copy of [deployment-record.md](../templates/deployment-record.md). Re-test after candidate changes.
 - **Check answers against the source file**, not against what sounds right.
 - **Deploy does not move integrations.** Always finish with `getAgentIntegrations`.
 - **Deleting is permanent.** `deleteDocument` and `deleteAgent` can't be undone. Have the agent ask before calling them.

@@ -46,11 +46,11 @@ Replace `<dc>` with your data center (`com`, `in`, `eu`, `com.au`, ...) and `<or
 1. Open the Knowledge Base URL.
 2. Click **Upload Files** (top right).
 3. Under Zoho Apps, click **Zoho WorkDrive**.
-4. In the picker, tick the checkbox on the `Policy Files` row. The checkbox appears on hover, at the left edge of the row.
+4. Verify the candidate folder's immutable ID, owner, and organization against the deployment record before selecting it. Do not choose by the `Policy Files` name alone. In the picker, tick the verified folder's checkbox, which appears on hover at the left edge of the row. Stop if identity cannot be established.
 5. Confirm "Selected Files (1)" shows the folder. Click **Pick**.
-6. Open **Sync Frequency** and choose **Weekly**.
-7. Click **Save**.
-8. Switch to MCP: poll `ZiaAgents_listDocuments` until the folder (`documentType: folder`) shows `READY`.
+6. Open **Sync Frequency** and choose the confirmed `agent.sync_frequency` from `local/setup.json`: Daily, Weekly, or Monthly. For a manual setup without a manifest, use the operator's recorded choice; propose Weekly only when no choice has been made. If the requested schedule is unavailable, stop and have the operator confirm an alternative.
+7. Click **Save**. Verify the saved schedule matches the confirmed choice and record it in the deployment record before using the document.
+8. Switch to MCP: poll for the recorded document ID until the folder (`documentType: folder`) shows `READY`, with a bounded timeout. Verify its source association and indexed content against the approved inventory before use; READY alone is insufficient.
 
 ## Browser task 2 — Get WorkDrive file IDs (optional)
 
@@ -81,12 +81,12 @@ const r = await fetch('/api/v1/files/<folderId>/files?page%5Blimit%5D=100',
 
 ## Browser task 4 — Switch integrations to the new version
 
-Do this after every `ZiaAgents_deployAgent`.
+Do this after deploying the exact approved candidate that passed all required checks. Record prior mappings before changing them. Update enabled integrations only.
 
 1. Open the agent details URL, then **Integrate**.
 2. For **Cliq Chatbot**, then **ChatKit**:
    1. Click **Runs on: Version N** (top right).
-   2. Open the **Agent Version** dropdown and choose the new version (marked **Latest**).
+   2. Open the **Agent Version** dropdown and choose the exact tested version recorded in the deployment record. Do not rely on the **Latest** label; another draft may exist.
    3. Click **Apply**.
 3. Switch to MCP: call `ZiaAgents_getAgentIntegrations` and confirm `cliq` and `chatsdk` show the new `agentVersion`.
 
@@ -109,4 +109,4 @@ Do this after every `ZiaAgents_deployAgent`.
 | Zoho Cliq search overlays show private messages | Close search overlays quickly, and never copy their content into logs |
 | WorkDrive's internal web API accepts reads (GET) from the page session but rejects writes (POST returns `INVALID_TICKET`) | Create folders with **New → Folder** and upload with the hidden "Upload files" file input, through the UI |
 | In the WorkDrive picker, the "Selected Files" chip truncates long names ("Policy Fil…") | Confirm the full folder name on the next screen before saving |
-| Browser file-upload tools often only accept files from folders the agent host has been granted | Save files to upload inside your project folder, not a temp folder |
+| Browser file-upload tools often only accept files from folders the agent host has been granted | Save company files under the project's ignored `local/` directory; verify they are untracked and never overwrite tracked templates |

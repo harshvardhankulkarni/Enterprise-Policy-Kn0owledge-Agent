@@ -2,6 +2,8 @@
 
 The [runbook prompt](../templates/automation/agent-runbook-prompt.md) was run end to end against a real company's 13 policy documents. The run used a separate sandbox agent, so the company's live bot was not affected. This page records what happened, so you know what to expect.
 
+**Historical results only.** The later repository review added source-ID verification, private output paths, repeated redaction review, release gates, retirement checks, eligibility handling, prompt-injection tests, and tool-level authorization requirements. Those changes were not exercised by the rollout below. The current template requires a new pilot using [04-testing-checklist.md](04-testing-checklist.md); this page is not evidence that the new checks passed.
+
 ## Setup
 
 | Item | Value |

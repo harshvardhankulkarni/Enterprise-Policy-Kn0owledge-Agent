@@ -1,0 +1,18 @@
+Use case: ads-marketing.
+Create one polished square LinkedIn post image, 1536 x 1536 if possible, for a developer showcasing a reusable Company Policy Assistant setup kit built around Zoho Zia Agents, WorkDrive and Cliq. This is a product concept graphic, not a screenshot of a deployed application.
+
+Design: premium editorial technology poster, beautifully restrained, warm ivory background, deep navy typography and emerald accents. Strong typographic hierarchy, generous margins, crisp readable text, sophisticated flat illustration with subtle dimensional paper and chat elements. Make it feel like a thoughtful product launch from an independent builder. No robot mascot, no people, no brain icon, no neon glow, no stock corporate clip art, no exaggerated claims or invented metrics.
+
+Composition: at the top a small uppercase label "COMPANY POLICY ASSISTANT". Below, a large bold left-aligned two-line headline, exact text:
+"Company policies.
+Clear answers."
+Set the second line in emerald. Under the headline, a smaller line "A reusable setup kit for employee policy Q&A".
+
+The central visual occupies the middle half: a tidy stack of approved policy documents on the left flows through a small clean assistant symbol to a prominent illustrative chat card on the right. Documents have simple line icons and readable titles "Leave", "Probation", "Work from home". Show a subtle checkmark on the document stack, not a certification badge. A thin elegant connecting line with an arrow indicates document-to-chat flow.
+The chat card has a small title "Policy assistant", a user question "Where can I find our leave policy?" and an assistant response "Here’s the approved policy." Beneath the response a clear source chip "Source: Leave Policy". Ensure text is legible and not dense; do not invent actual entitlements or personal data.
+
+Below the central illustration, a clean single row of three concise features with minimal icons:
+"Source citations"    "HR escalation"    "Agent-ready setup"
+At the bottom, use a thin divider and the exact plain-text technology line "Zoho Zia Agents  /  WorkDrive  /  Cliq".
+Do not draw official logos or imply endorsement. No additional text, no URL, no author name, no watermark. Keep ample whitespace and all text safely inside square crop boundaries. Output a finished professional marketing image ready to attach to the LinkedIn post.
+

@@ -1,4 +1,7 @@
 # Keep real company policies out of this public repo
+/local/
+/Company Profile.md
+/* Policy.md
 Policy Files/
 policies/
 *.pdf
@@ -10,5 +13,11 @@ mcp.json
 .cursor/
 .vscode/mcp.json
 .env
+.env.*
+!.env.example
 .DS_Store
 Thumbs.db
+
+# Local Python helper caches
+__pycache__/
+*.py[cod]

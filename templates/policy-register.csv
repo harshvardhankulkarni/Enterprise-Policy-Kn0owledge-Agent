@@ -1,5 +1,0 @@
-policy_name,workdrive_file_name,current_version,effective_date,owner,zoho_people_published,workdrive_updated,last_verified_in_bot,status,notes
-Leave Policy,Leave Policy.md,1.1,2025-05-01,HR Manager,Yes,Yes,2025-06-02,Active,
-Probation Policy,Probation Policy.md,1.0,2025-05-01,HR Manager,Yes,Yes,2025-06-02,Active,
-Work From Home Policy,Work From Home Policy.md,1.0,2025-05-01,HR Manager,Yes,Yes,2025-06-02,Active,Split out of Leave Policy for better retrieval
-Old Travel Policy,Old Travel Policy.md,2.0,2023-01-01,Finance,Yes,Moved to Archive,,Retired,Replaced by Travel Policy v3

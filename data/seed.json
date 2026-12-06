@@ -1,0 +1,38 @@
+{
+  "_note": "Fictional tenants, people and documents for demonstration only.",
+  "tenants": [
+    {"id": "brightwater", "name": "Brightwater Labs"},
+    {"id": "kestrel", "name": "Kestrel Logistics"}
+  ],
+  "users": [
+    {"tenant_id": "brightwater", "id": "u_alice", "username": "alice", "display_name": "Alice Moreno", "title": "Software Engineer", "department": "engineering", "roles": ["employee"]},
+    {"tenant_id": "brightwater", "id": "u_bob", "username": "bob", "display_name": "Bob Chen", "title": "Engineering Manager", "department": "engineering", "roles": ["employee", "manager"]},
+    {"tenant_id": "brightwater", "id": "u_carol", "username": "carol", "display_name": "Carol Diaz", "title": "HR Business Partner", "department": "hr", "roles": ["employee", "hr"]},
+    {"tenant_id": "brightwater", "id": "u_dan", "username": "dan", "display_name": "Dan Okafor", "title": "Finance Analyst", "department": "finance", "roles": ["employee", "finance"]},
+    {"tenant_id": "brightwater", "id": "u_erin", "username": "erin", "display_name": "Erin Walsh", "title": "IT Administrator", "department": "it", "roles": ["employee", "it_admin"]},
+    {"tenant_id": "brightwater", "id": "u_frank", "username": "frank", "display_name": "Frank Ito", "title": "Knowledge Manager", "department": "operations", "roles": ["employee", "knowledge_admin"]},
+    {"tenant_id": "brightwater", "id": "u_gina", "username": "gina", "display_name": "Gina Patel", "title": "Account Executive", "department": "sales", "roles": ["employee"]},
+    {"tenant_id": "kestrel", "id": "u_hana", "username": "hana", "display_name": "Hana Kim", "title": "Operations Associate", "department": "operations", "roles": ["employee"]},
+    {"tenant_id": "kestrel", "id": "u_ivan", "username": "ivan", "display_name": "Ivan Petrov", "title": "HR Manager", "department": "hr", "roles": ["employee", "hr", "manager", "knowledge_admin"]}
+  ],
+  "documents": [
+    {"tenant_id": "brightwater", "doc_key": "leave-policy", "version": 1, "file": "brightwater/leave-policy-v1.md", "title": "Leave Policy", "department": "hr", "visibility": "tenant", "effective_date": "2025-01-01"},
+    {"tenant_id": "brightwater", "doc_key": "leave-policy", "version": 2, "file": "brightwater/leave-policy-v2-2099.md", "title": "Leave Policy", "department": "hr", "visibility": "tenant", "effective_date": "2099-01-01"},
+    {"tenant_id": "brightwater", "doc_key": "remote-work-policy", "version": 1, "file": "brightwater/remote-work-policy.md", "title": "Remote Work Policy", "department": "hr", "visibility": "tenant", "effective_date": "2025-02-01"},
+    {"tenant_id": "brightwater", "doc_key": "it-hardware-policy", "version": 2, "file": "brightwater/it-hardware-policy.docx", "title": "IT Hardware Policy", "department": "it", "visibility": "tenant", "effective_date": "2025-01-20"},
+    {"tenant_id": "brightwater", "doc_key": "travel-expense-policy", "version": 1, "file": "brightwater/travel-expense-policy-v1.txt", "title": "Travel and Expense Policy", "department": "finance", "visibility": "tenant", "effective_date": "2023-01-01"},
+    {"tenant_id": "brightwater", "doc_key": "travel-expense-policy", "version": 2, "file": "brightwater/travel-expense-policy-v2.md", "title": "Travel and Expense Policy", "department": "finance", "visibility": "tenant", "effective_date": "2025-04-01"},
+    {"tenant_id": "brightwater", "doc_key": "code-of-conduct", "version": 4, "file": "brightwater/code-of-conduct.pdf", "title": "Code of Business Conduct", "department": "general", "visibility": "tenant", "effective_date": "2024-09-01"},
+    {"tenant_id": "brightwater", "doc_key": "information-security-policy", "version": 3, "file": "brightwater/information-security-policy.md", "title": "Information Security Policy", "department": "it", "visibility": "tenant", "effective_date": "2025-03-01"},
+    {"tenant_id": "brightwater", "doc_key": "vendor-onboarding-faq", "version": 1, "file": "brightwater/vendor-onboarding-faq.md", "title": "Vendor Onboarding FAQ", "department": "it", "visibility": "tenant", "effective_date": "2025-02-15"},
+    {"tenant_id": "brightwater", "doc_key": "incident-response-runbook", "version": 1, "file": "brightwater/incident-response-runbook.md", "title": "Security Incident Response Runbook", "department": "it", "visibility": "department", "allowed_departments": ["it"], "allowed_roles": ["it_admin"], "effective_date": "2025-01-15"},
+    {"tenant_id": "brightwater", "doc_key": "payroll-processing-sop", "version": 1, "file": "brightwater/payroll-processing-sop.docx", "title": "Payroll Processing SOP", "department": "finance", "visibility": "department", "allowed_departments": ["finance"], "effective_date": "2025-01-01"},
+    {"tenant_id": "brightwater", "doc_key": "engineering-release-process", "version": 2, "file": "brightwater/engineering-release-process.md", "title": "Engineering Release Process", "department": "engineering", "visibility": "department", "allowed_departments": ["engineering"], "effective_date": "2025-05-01"},
+    {"tenant_id": "brightwater", "doc_key": "manager-handbook", "version": 1, "file": "brightwater/manager-handbook.md", "title": "People Manager Handbook", "department": "hr", "visibility": "department", "allowed_departments": ["hr"], "allowed_roles": ["manager"], "effective_date": "2025-06-01"},
+    {"tenant_id": "brightwater", "doc_key": "executive-compensation-bands", "version": 1, "file": "brightwater/executive-compensation-bands.md", "title": "Executive Compensation Bands 2026", "department": "hr", "visibility": "restricted", "allowed_roles": ["hr", "finance"], "effective_date": "2026-01-01"},
+    {"tenant_id": "brightwater", "doc_key": "workforce-planning-2026", "version": 1, "file": "brightwater/workforce-planning-2026.md", "title": "Workforce Planning 2026", "department": "hr", "visibility": "restricted", "allowed_roles": ["hr"], "effective_date": "2026-01-10"},
+    {"tenant_id": "brightwater", "doc_key": "project-falcon-design", "version": 1, "file": "brightwater/project-falcon-design.pdf", "title": "Project Falcon Design Document", "department": "engineering", "visibility": "restricted", "allowed_roles": ["manager"], "allowed_departments": ["engineering"], "effective_date": "2026-02-01"},
+    {"tenant_id": "kestrel", "doc_key": "leave-policy", "version": 1, "file": "kestrel/leave-policy.md", "title": "Kestrel Leave Policy", "department": "hr", "visibility": "tenant", "effective_date": "2025-01-01"},
+    {"tenant_id": "kestrel", "doc_key": "driver-safety-sop", "version": 1, "file": "kestrel/driver-safety-sop.md", "title": "Driver Safety SOP", "department": "operations", "visibility": "tenant", "effective_date": "2025-03-01"}
+  ]
+}

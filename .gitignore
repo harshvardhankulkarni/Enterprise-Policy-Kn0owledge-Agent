@@ -1,23 +1,29 @@
-# Keep real company policies out of this public repo
-/local/
-/Company Profile.md
-/* Policy.md
-Policy Files/
-policies/
-*.pdf
-*.docx
-
-# MCP configs contain secret server URLs
-.mcp.json
-mcp.json
-.cursor/
-.vscode/mcp.json
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
+.mcp.json
+mcp.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+backend/.pgdata/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Runtime data (uploads, local stores)
+var/
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Local Python helper caches
-__pycache__/
-*.py[cod]
+# Browser automation artefacts
+.playwright-mcp/
+*.tsbuildinfo
